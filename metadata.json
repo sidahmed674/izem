@@ -1,0 +1,6 @@
+{
+  "name": "IZEM Energy — Algerian Natural Energy Showcase",
+  "description": "Interactive scroll-driven showcase for IZEM Energy by Ifri Algeria featuring real cans and bottles, flavor stories, and a custom six-pack builder.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

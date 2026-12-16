@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #f2ece1;
+  --ink: #16120e;
+  --accent: #68b824;
+  --deep: #0e1a08;
+  --vskew: 0deg;
+  --vst: 0;
+}
+
+@layer base {
+  html {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--paper);
+    color: var(--ink);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.font-display {
+  font-family: 'Anybody', system-ui, sans-serif;
+}
+
+.font-serif-accent {
+  font-family: 'Fraunces', Georgia, serif;
+}
+
+.font-body {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+.font-logo {
+  font-family: 'Fredoka', system-ui, sans-serif;
+}
+
+.font-brush {
+  font-family: 'Sedgwick Ave Display', cursive;
+}
+
+.font-label {
+  font-family: 'Big Shoulders Display', sans-serif;
+}
+
+/* Velocity stretch & skew for giant display typography */
+.velocity-type {
+  transform: skewX(var(--vskew, 0deg));
+  font-variation-settings: 'wdth' calc(100 + var(--vst, 0)), 'wght' 900;
+  will-change: transform;
+}
+
+/* Subtle organic ink-texture edge mask for giant headings */
+.ink-mask {
+  -webkit-mask-image: radial-gradient(circle at 30% 40%, #000 68%, rgba(0, 0, 0, 0.85) 100%);
+  mask-image: radial-gradient(circle at 30% 40%, #000 68%, rgba(0, 0, 0, 0.85) 100%);
+}
+
+/* Subtle film grain overlay (disabled on reduced motion) */
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+/* 3D card flip helpers */
+.perspective-1200 {
+  perspective: 1200px;
+}
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Read-the-can word fill effect */
+.read-word {
+  --lit: 0;
+  --cur: 0;
+  position: relative;
+  display: inline-block;
+  color: rgba(242, 236, 225, 0.24);
+  transition: color 120ms linear, text-shadow 120ms linear;
+}
+.read-word::after {
+  content: attr(data-word);
+  position: absolute;
+  inset: 0;
+  color: #f7f1e6;
+  clip-path: inset(0 calc((1 - var(--lit)) * 100%) 0 0);
+  pointer-events: none;
+}
+.read-word[data-hot='1']::after {
+  color: #ffb84d;
+  text-shadow: 0 0 18px rgba(255, 140, 40, 0.55);
+}
+
+/* Spinning stamp animation */
+@keyframes slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+.animate-slow-spin {
+  animation: slow-spin 18s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-slow-spin {
+    animation: none;
+  }
+  .velocity-type {
+    transform: none !important;
+    font-variation-settings: 'wdth' 100, 'wght' 900 !important;
+  }
+}
